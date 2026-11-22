@@ -6,6 +6,9 @@
             background-color: #333;
             color:aliceblue;
         }
-    :visited{
+    a:visited{
         color: antiquewhite;
+    }
+    a:hover{
+        color:aquamarine;
     }
