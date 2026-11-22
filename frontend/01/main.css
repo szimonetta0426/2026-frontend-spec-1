@@ -6,3 +6,6 @@
             background-color: #333;
             color:aliceblue;
         }
+    :visited{
+        color: antiquewhite;
+    }
