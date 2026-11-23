@@ -1,10 +1,58 @@
+<head>
+    <link rel="stylesheet" href="main.css" type="text/css">
+</head>
+
+
+
+<body>
 <p>aaaaaaaaaaaaa</p>
 <hr>
 <ul>
 <li>Download the <a href="images.jpg" download>image</a></li>
 <li> <a href="tel:+36201111111"> my phone number</a></li>
-<li><a href="https://www.google.com/" target="_blank">google</a></li>
+<li><a href="https://www.google.com/" target="_blank">&lt; &lt;google&gt;&gt;</a></li>
 <li><a href="./">Back</a></li>
 </ul>   
 
-<img src="./images.jpg" alt="Zöld pipa" title="Kép neve" width="200"loading="lazy">
+<figure><img src="./images.jpg" alt="Zöld pipa" title="Kép neve" width="200"loading="lazy">
+<figcaption>image desc</figcaption></figure>
+
+<section id="táblázat">
+<<!--   thead, tbody, tfoot is létezik, accessibility felől jó. 
+Rownak is adhatsz első cellának th-t. Bold lesz. 
+th scope is accesibility. -->
+    <table>
+        <caption>My daily schedule</caption>
+        <tr>
+            <th>Time</th>
+            <th>Activity</th>
+        </tr>
+        <tr>
+            <td>
+                <time datetime="08:00">8am</time> -<time datetime="11:00">11am</time>
+            </td>
+            <td>
+                Ébredezni
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <time datetime="11:00">11am</time> -<time datetime="13:00">1pm</time>
+            </td>
+            <td>
+                Reggelizni
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">Két oszlopnyi</td>
+        </tr>
+        <tr>
+            <td rowspan="2">két sornyi</td>
+            <td>második sor</td>
+        </tr>
+        <tr>
+            <td>Másfeledik sor</td>
+        </tr>
+    </table>
+</section>
+</body>
