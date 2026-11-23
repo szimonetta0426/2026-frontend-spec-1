@@ -1,0 +1,58 @@
+console.log("hello"); 
+console.log("I like pizza");
+
+// window.alert("this is an alert");
+//comment. Szóval ez ugyanaz, mint c#-ban. 
+/* This is a multi line comment
+*/ 
+
+/*document.getElementById("myH1").textContent="Hello";
+document.getElementById("myP").textContent="I like pizza";
+
+let x; //declaration
+x=100; //assignment 
+
+console.log(x); //inspecten van ugye, nem ami megjelenik html-ben. 
+console.log("You are ${x} is not x.");
+*/
+
+// let fullname="Jane Doe";
+// let age=25; 
+// let students = 20; // {**} a négyzetre emelés, % a maradékos osztás */ 
+// students += 1 ; students--; //operator precedence is létezik itt is amúgy. Hosszúaknál. 
+// console.log(students)
+
+//accept user input: window prompt vs html box
+// let username;
+// username=window.prompt("what's your username"); //ooooh, pop up window
+// console.log(username);
+
+//html textbox
+// let username;
+// document.getElementById("mySubmit").onclick=function(){
+//     username = document.getElementById("myText").value; 
+//     console.log(username);
+//     document.getElementById("myH1").textContent= `Hello ${username}`; //backtick alt+7, és működik... 
+// }
+
+//user input mindig string lesz. 
+//const nem módostható konstans. 
+// const PI = 3.14; //const numbers usually full capital letters
+// let radius;
+// let circumference;
+
+// // radius = window.prompt(`enter radius of circle`);
+// // radius = Number(radius);
+// // circumference = 2*PI*radius;
+
+// document.getElementById("mySubmit11").onclick=function(){
+// radius = document.getElementById("myText11").value; 
+// radius = Number(radius);
+// circumference = 2*PI*radius; 
+// document.getElementById("myH3").textContent=  circumference + "cm";
+// }
+
+
+//kövi projekt egy counter
+
+
