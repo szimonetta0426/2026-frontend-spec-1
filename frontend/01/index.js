@@ -55,4 +55,22 @@ console.log("You are ${x} is not x.");
 
 //kövi projekt egy counter
 
+const decreaseBtn = document.getElementById("decreaseBtn");
+const resetBtn = document.getElementById("resetBtn");
+const increaseBtn = document.getElementById("increaseBtn");
+const countLabel = document.getElementById("countLabel");
+let count = 0; //kezdőérték
 
+//now the button functions
+increaseBtn.onclick = function(){
+    count++;  //js változót növeljük
+    countLabel.textContent = count; //countlabel a js változóval megegyező legyen
+}
+decreaseBtn.onclick = function(){
+    count--;  //js változót csökkentjük
+    countLabel.textContent = count; //countlabel a js változóval megegyező legyen
+}
+resetBtn.onclick = function(){
+    count=0;  //js változót alapértékre álltjuk, ami nálunk a 0. 
+    countLabel.textContent = count; //countlabel a js változóval megegyező legyen
+}
