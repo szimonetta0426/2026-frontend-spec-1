@@ -28,29 +28,29 @@ console.log("You are ${x} is not x.");
 // console.log(username);
 
 //html textbox
-// let username;
-// document.getElementById("mySubmit").onclick=function(){
-//     username = document.getElementById("myText").value; 
-//     console.log(username);
-//     document.getElementById("myH1").textContent= `Hello ${username}`; //backtick alt+7, és működik... 
-// }
+let username;
+document.getElementById("mySubmit").onclick=function(){
+    username = document.getElementById("myText").value; 
+    console.log(username);
+    document.getElementById("myH1").textContent= `Hello ${username}`; //backtick alt+7, és működik... 
+}
 
 //user input mindig string lesz. 
 //const nem módostható konstans. 
-// const PI = 3.14; //const numbers usually full capital letters
-// let radius;
-// let circumference;
+const PI = 3.14; //const numbers usually full capital letters
+let radius;
+let circumference;
 
-// // radius = window.prompt(`enter radius of circle`);
-// // radius = Number(radius);
-// // circumference = 2*PI*radius;
-
-// document.getElementById("mySubmit11").onclick=function(){
-// radius = document.getElementById("myText11").value; 
+// radius = window.prompt(`enter radius of circle`);
 // radius = Number(radius);
-// circumference = 2*PI*radius; 
-// document.getElementById("myH3").textContent=  circumference + "cm";
-// }
+// circumference = 2*PI*radius;
+
+document.getElementById("mySubmit11").onclick=function(){
+radius = document.getElementById("myText11").value; 
+radius = Number(radius);
+circumference = 2*PI*radius; 
+document.getElementById("myH3").textContent=  circumference + "cm";
+}
 
 
 //kövi projekt egy counter
@@ -74,3 +74,12 @@ resetBtn.onclick = function(){
     count=0;  //js változót alapértékre álltjuk, ami nálunk a 0. 
     countLabel.textContent = count; //countlabel a js változóval megegyező legyen
 }
+
+//next one is Math. Math.PI, Math.E, Math.Round(x), Math.Floor(x) mindig lefelé kerekt; Math.Ceil(x) 
+/* mindig felfelé kerekt. Math.trunc(x) ellopja a tizedeseket; Math.pow(y,x) négyzetre emel. 
+Math.sqrt(x) gyökvonás, Math.log(x); Van sin, cosin, tan; Math.abs(x) abszolút érték; Math.max(x,y,z) megadja
+három közül a legnagyobbat; Math.min(x,y,z)
+*/
+
+//Kövi projekt: Random number generator
+
