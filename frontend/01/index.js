@@ -82,4 +82,28 @@ három közül a legnagyobbat; Math.min(x,y,z)
 */
 
 //Kövi projekt: Random number generator
+let randomNum = Math.random(); //random számot generál. 
+let randomNumBetw06 = Math.floor(Math.random() * 6); // 0 és 6 közötti random számot generál
+let randomNumBetw16 = Math.floor(Math.random() * 6)+1; // 0 és 6 közötti random számot generál
+console.log(randomNum);
+
+const randomMyButton = document.getElementById("randomRollBtn");
+const randomMyLabel1 = document.getElementById("randomMyLabel1");
+const randomMyLabel2 = document.getElementById("randomMyLabel2");
+const randomMyLabel3 = document.getElementById("randomMyLabel3");
+const min = 1;
+const max = 6; 
+let randomNumber1;
+let randomNumber2;
+let randomNumber3;
+
+randomMyButton.onclick=function(){
+    randomNumber1 = Math.floor(Math.random()*max)+min;
+    randomNumber2 = Math.floor(Math.random()*max)+min;
+    randomNumber3 = Math.floor(Math.random()*max)+min;
+    randomMyLabel1.textContent=randomNumber1;
+    randomMyLabel2.textContent=randomNumber2;
+    randomMyLabel3.textContent=randomNumber3;
+}
+
 

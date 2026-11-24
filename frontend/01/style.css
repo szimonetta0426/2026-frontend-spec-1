@@ -25,3 +25,16 @@ body{
 .buttons:hover{
     background-color:darkolivegreen;
 }
+#randomRollBtn{
+    font-size: 3em;
+    padding: 5px 15px;
+    border-radius: 5px;
+    text-align: center;
+}
+#randomMyLabel{
+    font-size: 3em;
+    text-align: center;
+}
+.randomNumberGen{
+    text-align: center;
+}
