@@ -130,6 +130,7 @@ default: code;}
 .lastIndexOf(character) last occurence of character;
 .length karakterszámot adja meg;
 .trim() white space levétele;
+.includes("character") van-e ilyen karakter benne;
 .toUpperCase() .toLowerCase() ;
 .repeat(number) Megismétli number-szer a stringet;
 .startsWith("character") ; .includes("character") ; .reaplaceAll("-","") ; 
@@ -160,3 +161,77 @@ while vs do-while
 // harmadik lehet pl. i -= 3 is, és akkor hármasával lépked. 
 // if(i==13){continue;} skips that iteration of the loop
 
+//NUMBER GUESSING GAME
+
+// const minNum= 1;
+// const maxNum=100; 
+// const answer = Math.floor(Math.random()*(maxNum-minNum+1)+1);
+
+// let attempts = 0;
+// let guess;
+// let running = true; 
+
+// while(running){
+//     guess = window.prompt(`Guess a number between ${minNum} and ${maxNum}`);
+//     guess = Number(guess);
+
+//     if(isNaN(guess)){
+//         window.alert("Please enter a valid number");
+//     }
+//     else if(guess < minNum || guess > maxNum){
+//         window.alert("Please enter a valid number");
+//     }
+//     else{
+//         attempts++;
+//         if(guess < answer){
+//             window.alert("Too low, try again")
+//         }
+//         else if(guess > answer){
+//             window.alert("Too high, try again")
+//         }
+//         else{
+//             window.alert(`Congrats! You found it! The answer was ${answer}. IT took you ${attempts} attempts.`)
+//             running = false;
+
+//         }
+//     }
+// }
+// //Hell yeah, it works!! Kikommentelem, mert geci idegestő. 
+
+/* function: 
+function HappyBirthday(username, age){console.log(`Happy ${age}th birthday to youuuuu ${username}`);} create it
+HappyBirthday("Anna", 24); to call it 
+section of reusable code duh. Arguments sorrendje számt!! 
+
+function add(x,y){let result = x +y; return result;} let answer = add(2,3); console.log(answer); 
+ha eredményt vársz vissza, egyértelműen kell a végére return. 
+*/
+
+//variable scope (local vs global):
+/*declared inside function: local 
+declared outside function: global */
+
+//TEMPERATURE CONVERSION
+const tempTextBox = document.getElementById("tempConTextBox");
+const temptoFahrenheit = document.getElementById("tempContoFahrenheit");
+const tempContoCelsius = document.getElementById("tempContoCelsius");
+const tempConResult = document.getElementById("tempConResult");
+let temp;
+
+function Convert(){
+    if(temptoFahrenheit.checked){
+        temp = tempTextBox.value;
+        temp=Number(temp);
+        temp = temp*9/5+32;
+        tempConResult.textContent = temp.toFixed(1) + "fok Fahrenheit";
+    }
+    else if(tempContoCelsius.checked){
+         temp = tempTextBox.value;
+        temp=Number(temp);
+        temp = (temp-32)*(5/9);
+        tempConResult.textContent = temp.toFixed(1) + "fok Celsius";
+    }
+    else{
+        tempConResult.textContent="Select a unit";
+    }
+}
