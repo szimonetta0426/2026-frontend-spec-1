@@ -38,3 +38,8 @@ body{
 .randomNumberGen{
     text-align: center;
 }
+.randomLabel{
+    font-size: 2em;
+    text-align: center;
+}
+

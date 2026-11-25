@@ -106,4 +106,57 @@ randomMyButton.onclick=function(){
     randomMyLabel3.textContent=randomNumber3;
 }
 
+//if statements, else if, else; == (value check) vs === (value and datatype check) != vs !==;
+//textbox-ból  érték -> myText.value; age= Number(age) hogy int legyen. 
+
+//.checked property -> determines state of HTML checkbox or radio button 
+/*label for="myCheckBox", akkor ha a labelre kattintasz is checkeli a négyzetet. 
+radio buttont groupolni name="xy" attribute-tal tudsz. 
+*/
+
+/* ternary operator: condition ? codeifTrue : codeifFalse;
+let message = age>= 18 ? "You are an adult" : "You are not an adult"; 
+*/
+
+/*switches: 
+switch(variable){ case variableValueOption1: code; break; 
+case variableValueOption2: code;break; 
+default: code;}
+*/
+
+/* string methods: 
+.charAt(index) megadja melyik karakter van azon az indexen;
+.indexOf(character) first occurence of character;
+.lastIndexOf(character) last occurence of character;
+.length karakterszámot adja meg;
+.trim() white space levétele;
+.toUpperCase() .toLowerCase() ;
+.repeat(number) Megismétli number-szer a stringet;
+.startsWith("character") ; .includes("character") ; .reaplaceAll("-","") ; 
+.padStart(15, "0") első, hogy hány karakter legyen az egész, második, hogy mit rakjon be elé, mg annyi karakter nem lesz. 
+.padEnd(15, "0") ugyanaz, csak hátulról paddeli 
+*/
+
+/* string slicing:
+string.slice(startIdx,endIdx); endIdx már nincs benne. Ha startIDx-től végig, nem kell endIdx
+Adhatsz meg negatv indexet, akkor hátulról kezdi el levágni. 
+string.slice(-4) ha a stringünk Almáspite -> pite
+let firstname = fullName.Slice(0, fullName.indexOf(" "));
+*/
+
+/* method chaining:
+username = username.trim().charAt(0).toUpperCase() + username.trim().slice(1).toLowerCase(); 
+Első betű nagy lesz, többi kicsi, no white spaces
+*/
+
+// logical operators used with booleans: || && ! 
+
+/*while loop már megy
+window prompt-nál ha bekért value conditiont beálltod, hogy nem lehet null, addig ugrál fel, mg be nem rsz valamit. 
+while vs do-while
+*/
+
+//for loops: for(let i = 0; i<=2; i++){} 
+// harmadik lehet pl. i -= 3 is, és akkor hármasával lépked. 
+// if(i==13){continue;} skips that iteration of the loop
 
