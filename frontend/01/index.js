@@ -235,3 +235,38 @@ function Convert(){
         tempConResult.textContent="Select a unit";
     }
 }
+
+/*arrays: let fruits = ["apple","orange","pear"];
+array. push("coconut"); .pop() legutolsót kiszedi;
+array.unshift("mango") elejére rakja
+array.shift() első elemet törli
+array.length; .indexOf("apple") ha nem létezik, visszaad -1-et. ;
+for loop: for(let i=0; i<array.length;i++){}
+        for(let fruit of fruits){}
+array.sort() ABC sorrendbe rakja őket. 
+array.sort().reverse() fordtott ABC sorrendbe rakja; 
+.join("-") összeköti --vel az elemeket egy változóba. 
+*/
+
+/* spread operator: (...spread)   unpacks the elements
+let numbers = [1,2,3,4,5]
+let maximum = Math.max(...numbers); //5
+
+stringnél karakterekre szedi. 
+let name = "Netti"
+let letters = [...name]; //[N,e,t,t,i]
+
+több tömböt is tudunk kombinálni gy:
+let foods = [...fruits, ...vegetables, "eggs", "milk"]; 
+És hozzá is tudunk rni még. 
+
+rest operator: (...rest)  bundle separate elements to an array
+const food1 = "pizza"; const food2 = "hamburger"; const food3="eggs"
+function openFridge(...foods){console.log(foods);} 
+openFridge(food1,food2,food3,);
+*/
+
+//ha képeket akarsz array-be pusholni: 
+// images.push(`<img src="dice_images/${value}.png" alt="Dice ${value}">`);
+//diceimages.innerHTML = images.join(' ');
+
