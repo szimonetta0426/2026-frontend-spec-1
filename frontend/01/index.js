@@ -270,3 +270,116 @@ openFridge(food1,food2,food3,);
 // images.push(`<img src="dice_images/${value}.png" alt="Dice ${value}">`);
 //diceimages.innerHTML = images.join(' ');
 
+//Random password generator
+
+function generatePassword(length, includeLowercase, includeUppercase, includeNumbers, includeSymbols){
+const lowercaseChars = "abcdefghijklmnopqrstuvwxzy";
+const uppercaseChars = "ABCDEFGHIJKLMNOPQRSTUVWYXZ";
+const numberChars = "0123456789";
+const symbolChars = ".;:-?:=()Ł$ß"
+
+let allowedChars = "";
+let password = ""; 
+
+allowedChars += includeLowercase ? lowercaseChars : ""; //ha igaz az includeLowercase,
+                                                        // akkor hozzáadja az allowedchars stringhez a lowerchars-t. 
+allowedChars += includeUppercase ? uppercaseChars : ""; 
+allowedChars += includeNumbers ? numberChars : ""; 
+allowedChars += includeSymbols ? symbolChars : ""; 
+
+if(length <0){
+    return `(Password length must be at least 1)`;
+}
+if(allowedChars.length===0){
+    return `(at least 1 set of characters needs to be selected)`;
+}
+for(let i = 0; i<length; i++){
+    const randomIdx = Math.floor(Math.random()*allowedChars.length); //max a megengedett karakterek száma lesz, min az 1 ugye.
+    password += allowedChars[randomIdx];
+}
+    return password;
+}
+
+const passwordLength = 12;
+const includeLowercase = true;
+const includeUppercase = false;
+const includeNumbers = true;
+const includeSymbols = true;
+
+const password = generatePassword(passwordLength, includeLowercase, includeUppercase, includeNumbers, includeSymbols);
+console.log(`Generated password: ${password}.`);
+
+//callback: function that is passed as an argument to another function. The hell is that
+/*aszinkron műveleteknél használt többnyire. Cool. invoke = to call
+"Mikor kész vagy, hvd ezt kövinek" (Fájlbeolvasás...stb)
+Órán setTimeout segtségével csináltuk, megnéztük a programban vizuálisan is. 
+hello(goodbye); 
+function hello(callback){console.log("Hello"); callback; }
+function goodbye(){console.log("goodbye");}
+ooooooh. Az első function property-nek adod meg a második function nevét, csak nem teszel mögé ()-t. Ha van mögötte, azonnal invoke
+Ezzel garantáljuk, hogy a megadott function lesz kövinek megcsinálva. Az eredeti function-unk után. 
+Pl. két számot először összeadunk, utána négyzetre emeljük. Vagy összeadjuk, aztán display.
+Function, passed as an argument to another function. Értem. Hehe
+We make sure the passed function executes AFTER the one completes, not before it, by any chance. 
+*/
+
+/* forEach() :apply same function to each element of an array. 
+built in foreach: array.forEach(function)
+numbers.forEach(display); 
+function display(element){console.log(element);}
+foreach method provides the element, the index of element, and the array itself behind the scenes. 
+function upperCase(element, index, array){array[index]=element.toUpperCase();}
+*/
+
+/* .map() =accepts a function, applies it to each element, and egy új tömböt ad vissza
+const numbers = [1,2,3,4,5]; 
+const squares = numbers.map(square); //kell ugye az új tömb alap, ahova mehetnek a módostott számok
+function square(element){return Math.pow(element, 2)} //mit, hanyadikra emeljen
+Original numbers még mindig megvannak, nem változnak. 
+const students = ["Patrik","Bill","Heidi"];
+const studentsUp = students.map(toUpper);
+function toUpper(element){return element.toUpperCase();}
+*/
+
+/* .filter() : accepts function, applies to each, creates new array by filtering out elements. 
+let numbers = [1,2,3,4,5,6,7]
+let evenNums = numbers.filter(isEven); //azok az elemek, ahol true lett a bool. Csak azokat adja vissza, amire igaz. 
+function isEven(element){return element % 2 === 0;} //we return a bool. HA nincs maradék, true. 
+the function you put in the () is referred to as "callback". Obv. 
+
+const words = ["apple", "coconut", "watermelon" , "grape"]
+const shortWords = words.filter(shortWords);
+function shortWords(element){return element.length<6;}
+*/
+
+/* .reduce() : reduce elements of an array to a single value
+const prices = [101,324,521,20,55];
+const total = prices.reduce(sum); //végigmegy az array elemein, mindegyikre meghvja a sum-ot. 
+function sum(accumulator, element){return accumulator + element;} //accumulator = ahova gyűlik (previous element, next element)
+
+const numbers = [2,52,657,787,3123,411,0];
+const maximum = numbers.reduce(getMax); //végén accumulatorban tárolt maxértéket kapja meg a const max
+function getMax(accumulator, element){return Math.max(accumulator, element)} //math.max kiválasztja a két elem közül a maxot, 
+                                        és visszaadja azt az accumulator-ba. 
+*/
+
+/*    function declaration vs function expression
+reusable block of code        define as values or variables
+performs specific task        assign function to variable
+function(hello){                const hello2 = function(){console.log("hello");}
+console.log("hello");         to invoke, variablename és () -> hello2();
+i prefer this
+}
+
+setTimeout(callback, amountOfTime); //amount of miliseconds to wait to execute the callback (a function you want)
+instead of callback, let's create a function as an argument: 
+setTimeout( function(){console.log("Hello");} ,3000) ;
+értem, but how is that legal. 
+
+function declaration:                     function expression: 
+const numbers = [1,2,3,4,5,6];            const numbers = [1,2,3,4,5,6];
+const squares = numbers.map(square);      const squares = numbers.map( function(element){return Math.Pow(element,2);});
+                                            we don't name the function name. Anonim, nem kell elnevezni->kevesebb változónév
+function square(element){                   
+    return Math.pow(element,2);}                
+*/
