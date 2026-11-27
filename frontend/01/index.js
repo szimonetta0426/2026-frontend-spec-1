@@ -383,3 +383,113 @@ const squares = numbers.map(square);      const squares = numbers.map( function(
 function square(element){                   
     return Math.pow(element,2);}                
 */
+
+/* arrow functions: good for functions you only use once. (parameters) => code
+func dec: function hello(){console.log("hello");}           hello(); to call it
+func ex: const hello = function(){console.log("hello")};    hello(); to call it
+arrow: const hello = ()=>console.log("hello");              hello(); to call it
+You can pass arguments to it when you call it, if you have parameters in the arrow () part. 
+const hello = (name)=>console.log(`hello ${name}`);        hello("Anna");
+ha több soros a code, amit rni akarsz, {}-be megy az egész. 
+
+const numbers = [1,2,3,4,5,6];
+const squares = numbers.map((element)=>Math.pow(element,2));
+const evenNums = numbers.filter((element)=> return element % 2 ===0);
+const total = numbers.reduce((accumulator,element)=> accumulator + element)
+*/
+
+/*objects can represent pl people, products, places
+object = {key:value, key:value, function(){}};
+methods are functions, that belong to objects. 
+const person1 = {
+                name:"Spongebob", 
+                lastName:"Squarepants", 
+                age: 30, 
+                isEmployed:true,
+                sayHello: function(){console.log("Hi! I'm Spongebob!")},
+                sayBye: function(){console.log("Bye everyone!")},
+                eat: function(){console.log("I am eating")},
+                };
+person1.eat();
+*/
+
+/* this: reference to the object in where this is used. 
+person.name = this.name, ha a person object contextében vagyunk. 
+const person1 = { name: "SPongebob", sayHello: function(){console.log(`hi! I am ${this.name}`)}}
+person1.sayHello();                     -> hi! I am Spongebob
+!!doesn't work with arrow functions!!
+*/
+
+/* constructor: method for defininf the properties and methods of objects
+function Car(make, model, year, color){
+    this.make = make,               this.make amit kap az object, make amit propertyként kapunk meg
+    this.model = model,
+    this.year = year,
+    this.color=color,
+    this.drive= function(){console.log(`You drive the ${this.model}`)}
+}                                                         we create an instance of the object
+const car1 = new Car("Ford","Mustang", "2024", "Red");    our first object is created
+const car1 = new Car("Suzuki","Swift", "2001", "White");  our second object is created
+*/
+
+/* classes: more structured and cleaner way of handling objects
+
+class Product{
+        constructor(name,price){
+            this.name = name;
+            this.price = price; 
+            }
+        displayProduct(){                           classon belül nem kell a function keyword
+            console.log(`Product: ${this.name}`);}
+            console.log(`Product: ${this.price.toFixed(2)}`);}
+           }
+
+const product1 = new Product("shirt",50);
+product1.displayProduct();
+*/
+
+/* static : keyword, ami az osztályhoz tartozik, nem az objecthez, amik kreálva vannak az osztályban. 
+class MathUtil{
+    static PI = 3.14;           nem kell object ahhoz, hogy használni tudjam ezt a propertyt
+
+    static getDiameter(radius){return radius*2;}  nem kell az osztályban objectnek lenni ahhoz, 
+    }                                             hogy meg tudd hvni. 
+console.log(MAthUtil.PI);
+console.log(MAthUtil.getDiameter(10));
+
+class User{
+    static userCount = 0;
+    constructor(username){
+        this.username=username;
+        User.userCount++            //inc the userCount az osztályban. 
+                        }           //kreált object can't access the count, ezért nincs person.userCount
+        }
+console.log(User.userCount);
+
+osztályon belüli sima vs static method: 
+simánál ha van benne this.username, user123 eléri. 
+static methodnál User.getUserCount(); kell, hogy elérd. Nem éred el user123on keresztül. 
+*/
+
+/*inheritance: helps with code reusability, saving lines of code    DRY Don't repeat yourself
+class Animal{
+    alive= true;
+    eat(){console.log(`This ${this.name} is eating`)};
+    sleep(){console.log(`This ${this.name} is sleeping`)};
+    }
+class Rabbit extends Animal{        //child EXTENDS parent
+    name = "rabbit";
+    run(){console.log(`This ${this.name} is running`);}}        //lehet ugye saját metódusa is
+class Fish extends Animal{
+    name= "fish"; 
+    swim(){console.log(`This ${this.name} is swimming`);}}
+class Hawk extends Animal{
+    name="hawk";}
+
+const rabbit = new Rabbit();    rabbit.eat(); rabbit.sleep(); console.log(rabbit.alive);
+const fish = new Fish();
+const hawk = new Hawk();
+*/
+
+
+
