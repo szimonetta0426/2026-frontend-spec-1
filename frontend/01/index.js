@@ -491,5 +491,127 @@ const fish = new Fish();
 const hawk = new Hawk();
 */
 
+/*
+super : keyword to access parent's(superclass') ctor, methods or properties. 
+this=this object; super=parent 
 
+class Animal{
+    constructor(name, age){
+    this.name=name;
+    this.age=age;
+    }
+    move(speed){console.log(`The ${this.name} moves at the speed of ${speed}mph`);}
+}
+class Rabbit extends Animal{
+    constructor(name, age, runSpeed){
+        super(name, age);                //calling parent's ctor
+                                        //before we can use "this" keyword, we have to call the 
+                                       //ctor of the parent.
+        this.runSpeed = runSpeed;
+        }
+        run(){console.log(`This ${this.name} can run`);
+              super.move(this.runSpeed);}
+        }
+
+const rabbit = new Rabbit("Bob", 2, 25);   //példányostás
+rabbit.run();
+*/
+
+/* getters and setters: makes property readable and writeable. Special method
+Validate and modify a value when reading/writing a property
+Class Rectangle{
+    constructor(height,width){this.width = width; this.height =height;}
+    set width(newWidth){if(newWidth>0){this._width = newWidth;}       //_ signals private property
+                        else{console.error("Width must be a positive num");}}                
+    set height(newHeight){if(newHeight>0){this._height = newHeight;}      
+                        else{console.error("Height must be a positive num");}}                
+    get width(){return this._width;}
+    get height(){return this._height;}
+    get area(){return this._width*this._height;}  //akár olyat is elérhetünk gy, ami nem prop, hanem method
+                }                                  //nem property, hisz nincs ctorban, de úgy viselkedik a getter miatt. 
+Getter és setter segtségével akár később is módosthatjuk a megadott értékeket. 
+const rectangle = new Rectangle(3,4);
+rectangle.width = 5;
+When you go through setters, you can make conditions to validate data. 
+When you go through getters, you can add additional logic too pl. return `${this._height.toFixed(1)} cm^2`;
+*/
+
+/* destructuring: extract values from arrays and objects, and assign them to variables
+[] -> array
+{} -> object
+let a = 1; let b = 2; 
+[a,b] = [b,a] --> a=2, b=1 values swapped
+-You can swap 2 elements in an array too: 
+const colors = ["red","blue","green","white","black"];
+[colors[0],colors[4]] = [colors[4],colors[0]];
+-assign array elements to variables: const[firstColor,secondColor,thirdColor, ...extraColors] = colors -->red,blue,green, [white,black]
+-extract values from objects: const {firstName, lastName, age, job="unemployed"} = person1; //person1 adatait kapod meg ezekbe a változókba mentve
+- destructure in function parameters: function displayPerson({firstName,lastName,age,job}){console.log(`Name: ${fistName} ${lastName} age:${age} job: ${job}`)}
+displayPerson(person1);
+job = "unemployed"-dal set default value. Ha van value az objectben ennél is, felülrja az object value-je. 
+*/
+
+//nested objects are objects inside objects. Child object enclosed in parent object. Pl person-nak van kontakt infó, billing infó objectjei, amiknek ugye saját propertyk vannak. 
+//objects can also contain arrays. person.address.street[0] akár
+//cycling through it: for(const property in person.address){console.log(person.address[property]);}
+//constructor(name,age,...address){this.name=name;this.age=age;this.address=new Address(...address);}
+//constructor(street,city,country){this.street=street;this.city=city;this.country=country;}
+// const person1 = new Person("Bob",30,"Kis köz 9","Pécs","HU");
+
+//array of objects
+
+const fruits = [{name: "apple", color:"red", calories:95 },
+                {name: "orange", color:"orange", calories:45},
+                {name: "banana", color:"yellow", calories:105},
+                {name: "coconut", color:"white", calories:159}];
+//fruits[0].name --> apple          fruits[2].calories -->105
+fruits.push({name:"grape", color:"purple",calories:62});
+fruits.pop; //removes the last one 
+//.splice is működik, forEach() is, 
+fruits.forEach(fruit => console.log(fruit.color));
+const yellowFruits = fruits.filter(fruit => fruit.color === "yellow");
+console.log(yellowFruits);
+const maxFruit = fruits.reduce((max,fruit) => fruit.calories>max.calories ? fruit : max);
+
+/* sort() :method to sort elements of an array. Sorts strings in lexicographic order, nem ABC
+(alphabet+nums+symbols)
+let fruits = ["apple","banana","watermelon","peach"];
+fruits.sort();                                          //ABC sorrendben adja vissza
+let numbers = [1,4,6,2,10,9,8,7,5];
+numbers.sort();                                         //1,10,2,3,4,5,6,7,8,9-ként adja vissza
+treats numbers as strings. gy kell paraméternek custom functiont megadni... 
+numbers.sort((a,b)=>a-b);       //valuet ad vissza, -/0/+ valuet. Sort a returned value-ket adja vissza.10 a végére kerül. 
+                                //for reverse, say b-a
+You can sort objects too inside of an array: 
+people.sort((a,b)=> a.age - b.age); 
+string-nél: a.name.localeCompare(b.name) kell az a.age helyett, erre figyelj!
+*/
+
+/* shuffle elements of an array   :  Fisher-Yates algorithm
+
+function shuffle(array){                                  //13 eleműnél utolsó index 12, ezért -1
+    for(let i = array.length-1; i > 0; i--)
+        {const random = Math.Floor(Math.random()*(i+1)); //we swap the i. card with a random in the array
+        [array[i],array[random]] = [array[random], array[i]] //based on the random num we rolled, with destructuring
+        }
+                        }
+function shuffle(cards);
+*/
+
+/* Date objects  : dates and times, can be changed and formatted
+const date = new Date();   --> ha ezt kiiratod, aktuális időt rja ki. 
+Ha szeretnéd formázni, mehet const date = new Date(2024,0,1,2,3,4,5)  (Year, month, day, hour, minute, second, ms)
+const date = new Date(0);  --> time since epic (mióta géped időt számol. miliseconds-ben)
+*/ 
+const date = new Date(0);
+console.log(date);
+//date
+//     .getFullYear(); .getMonth(); .getDate(); .getHours(); .getMinutes(); .getSeconds; 
+//     évet            hónapot(0-11)   napot        órát        percet       másodpercet
+//     .getDay();
+//    hét napját számmal (0-6)
+//date.set-tel beállthatod az időt amúgy 
+//date.setFullYear(2025);  -->ha kiiratod, 2025-öt ad vissza onnantól kezdve a változódban. 
+//you can set dates with strings too obv: const date1 = new Date("2023-01-01");
+// you can compare two dates too. Nem kell megadnod milyen formátumban van hueheuhueheue
 
