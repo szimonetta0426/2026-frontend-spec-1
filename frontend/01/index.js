@@ -744,5 +744,61 @@ function CclearDisplay(){
     Cdisplay.value="";
 }
 
-/* DOM Document Object Modeling
-*/
+/* DOM  -  Document Object Model : 
+Js object, that represents the page you see in your browser, and provides an API to interact with it. 
+Web browser constructs the dom when loading html document, structures elements in a ~tree 
+Js can access the dom to dinamically change content, structure and style of a web page
+document.body.style.backgroundColor = "hsl(0,0%,15%)";
+
+Element selectors: 
+methods used to target and manipulate HTML elements. Allows one or multiple elements select from DOM
+document.getElementById()               // element or null
+        .getElementsClassName()         // html collection (similar to array, to change anything, you use indexes: fruits[0].style.Color = "yellow")
+        .getElementsbyTagName()         // html collection (you can cycle through them with a for loop, but not with forEach)
+        .querySelector()                // first matching element or null
+        .querySelectorAll()             // nodelist (similar to collection, but static (don't update automatically in dom), has built-in methods)
+We can typecast our html collection as an arra. Array.from(collectionName)          //ezzel már lehet.forEach
+Tagname pl h4, li, stb. const h4Elements = document.getElementsBYTagName("h4");     // index segt itt is egyes elemek elérésében
+let liElements = document,getElementsByTagName("li); 
+for(let liElement of liElements){liElement.style.background = "lightgray";}
+querySelector(".fruits") -> fruits class első elemét találja meg  ul-ek első child-ját közösen formázni jó majd
+nodelist has built in forEach method. 
+
+DOM navigation : navigating through the structure of an html document using Js
+.firstElementChild
+.lastElementChild
+.nextElementSibling
+.previousElementSibling
+.parentElement
+.children               //returns html collection
+childElement pl az összes <li> egy <ul>-ben egyenként. 
+const element = doucment.getElementById("fruits");
+const firstChild = element.firstElementChild;        //fruits ul csoport első li-je lesz elmentve
+const ulElements = document.queryySelectorAll("ul");
+ulElements.forEach(ulElement=> {
+                    const lastChild = ulElement.lastElementChild;
+                    lastChild.style.backgroundColor = "yellow";   })
+list elemek ul-en belül tesók: 
+const element = document.getElementById("apple");
+const nextSibling = element.nextElementSibling; 
+nextSibling.style.backgroundColor = "yellow"; 
+Ha utolsó tesó, és nincs kövi, nem történik semmi. 
+Ha ul-t nézel, annak a tesója a kövi ul, hisz mindegyik a <body>-ban van. 
+  */
+
+//add and change html using Js . create element, add attributes/properties, append to dom
+const newH1 = document.createElement("h1"); //create element
+newH1.textContent = "I like pizza"; //add attribute
+newH1.id="myH1";
+newH1.style.color = "tomato";
+newH1.style.textAlign = "center"; 
+document.body.append(newH1); //add to dom. body utolsó gyereke lesz == végére kerül. Ha elejére: .prepend(element)
+document.getElementById("box1").append(newH1); //beraktuk a dobozba. Nem 2x lesz az oldalon, egyet mozgatunk. 
+//document.body.insertBefore(newElementYouWannaInsert, currentElementBeforeWhichYouWantToInsert);
+//ha nincs id-je, akkor const boxes = document.querySelectorAll(".box"); document.body.instertBefore(newElement,boxes[3]); 
+//mivel querysall ugye nodelistet ad vissza. 
+//remove html element: 
+document.getElementById("box1").removeChild(newH1); //vigyázz, ha előtte van valami .body.removeChild(newH1), nem működik. Nem hagyhatod benne a hibás kódot. 
+//append,prepend, insertBefore, 
+//const listItems = document.querySelectorAll("#fruits li"); //ha nincs a li-knek id-ja, csak az ol-nek. Utána index-szel hivatkozhatsz elemekre
+//document.getElementById("fruits").insertBefore(newListItem,listItems[2]);
