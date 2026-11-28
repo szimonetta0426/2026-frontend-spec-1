@@ -143,3 +143,49 @@ form{
 #SWResetBtn:hover{
     background-color:rgb(168, 180, 196);
 }
+#Ckeys{
+    display:grid;
+    grid-template-columns: repeat(4,1fr);
+    gap:10px;
+    padding:22px;
+    background-color: rgb(38, 36, 36);
+}
+
+#Calculator button{
+    width:100px;
+    height:100px;
+    border-radius:50px;
+    border:none;
+    color:white;
+    font-size:3rem;
+    font-weight:bold;
+    cursor:pointer;    
+     background-color: rgb(88, 83, 83);
+}
+#Calculator button:hover{
+    background-color:rgb(71, 68, 68);
+    transition: background-color 0.5s ease;
+}
+#Calculator button:active{
+    background-color:rgb(162, 154, 154);
+    transition: background-color 0.2s ease;
+}
+#Calculator{
+    border-radius: 20px; 
+    max-width:500px;
+    margin:auto;
+    background-color: rgb(33, 31, 31);
+    overflow:hidden;
+}
+#Cdisplay{
+    width: 100%;
+    padding:20px;
+    text-align:left;
+    border:none;
+    background-color: rgb(48, 68, 86);
+    color:white; 
+    font-size: 2em;
+}
+#Ckeys .Coperator-btn{
+    background-color: rgb(216, 141, 0);
+}

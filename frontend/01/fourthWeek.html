@@ -87,9 +87,33 @@ Ab maxime natus quibusdam magnam, aliquam recusandae neque reiciendis et ipsa se
         <button id="SWResetBtn" onclick="SWReset()">RESET</button>
     </div>
 </div>
+<br>
+<hr>
+<br>
 
 <!-- CALCULATOR PROGRAM  -->
-
+<div id="Calculator">
+    <input id="Cdisplay" readonly>  <!-- gy nem tudják módostani, és csak kijelző-->
+    <div id="Ckeys">
+        <button onclick="CappendToDisplay('+')" class="Coperator-btn">+</button>
+        <button onclick="CappendToDisplay('7')">7</button>
+        <button onclick="CappendToDisplay('8')">8</button>
+        <button onclick="CappendToDisplay('9')">9</button>
+        <button onclick="CappendToDisplay('-')" class="Coperator-btn">-</button>
+        <button onclick="CappendToDisplay('4')">4</button>
+        <button onclick="CappendToDisplay('5')">5</button>
+        <button onclick="CappendToDisplay('6')">6</button>
+        <button onclick="CappendToDisplay('*')" class="Coperator-btn">*</button>
+        <button onclick="CappendToDisplay('1')">1</button> 
+        <button onclick="CappendToDisplay('2')">2</button>
+        <button onclick="CappendToDisplay('3')">3</button>
+        <button onclick="CappendToDisplay('/')" class="Coperator-btn">/</button>
+        <button onclick="CappendToDisplay('0')">0</button>
+        <button onclick="CappendToDisplay('.')">.</button>
+        <button onclick="Ccalculate()">=</button>
+        <button onclick="CclearDisplay()" class="Coperator-btn">C</button>
+    </div>
+</div>
 
 <script src="index.js"></script> <script src="index.js"></script> <!--mindig az aljára!!!!!!-->
 </body>

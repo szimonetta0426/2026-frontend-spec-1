@@ -727,3 +727,22 @@ else if(isNan(divident) || isNaN(divisor)){throw new Error("Values must be a num
 */
 
 //CALCULATOR PROGRAM
+const Cdisplay = document.getElementById("Cdisplay");
+
+function CappendToDisplay(input){       //append=hozzáadni
+    Cdisplay.value += input;
+}
+function Ccalculate(){
+    try{
+    Cdisplay.value=eval(Cdisplay.value);
+    }
+    catch(error){
+        Cdisplay.value="Error";
+    }
+}
+function CclearDisplay(){
+    Cdisplay.value="";
+}
+
+/* DOM Document Object Modeling
+*/
