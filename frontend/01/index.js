@@ -615,3 +615,115 @@ console.log(date);
 //you can set dates with strings too obv: const date1 = new Date("2023-01-01");
 // you can compare two dates too. Nem kell megadnod milyen formátumban van hueheuhueheue
 
+/* closure: function inside another function. Used frequently in React, Vue, Angular. 
+function outer(){
+    let message = "Hello";
+    function inner(){
+        console.log(message);
+                 }
+        inner();
+        }
+outer();
+ you can't directly call the inner function from main. 
+ hogy elérd az eredményeit, outerbe mehet return {functionName1, functionName2}; gy objectet ad vissza
+ Return an object with reference to the inner functions. 
+ const game = createGame(); game.increaseScore(5);
+ closure maintains the state of variable, and makes it private. Rakhatnánk a function-on kvülre a variable-t
+ de akkor nem lenne ugye private. 
+*/
+
+/* setTimeout(callback, delay)  : allows to schedule execution of function after an amount of time (ms)
+function sayHello(){console.log("Hello");} 
+const timeOutId = setTimeout(sayHello, 3000);                 works with anonim and arrow functions too
+clearTimeout(timeoutId) can cancel timeout before it triggers
+*/
+
+// DIGITAL CLOCK PROGRAM    
+function updateClock(){
+    const now = new Date();
+    const hours = now.getHours().toString().padStart(2,0);
+    const minutes = now.getMinutes().toString().padStart(2,0);
+    const seconds = now.getSeconds().toString().padStart(2,0);
+    const timeString = `${hours}:${minutes}:${seconds}`;
+    document.getElementById("clock").textContent = timeString;
+}
+
+updateClock();
+setInterval(updateClock, 1000);  //mint a setTimeout,csak folyamatosan hvja a megadott callback-et, megadott időnként(ms)
+
+//STOPWATCH PROGRAM
+const SWdisplay = document.getElementById("SWDisplay");
+let SWtimer = null;
+let SWStartTime = 0;
+let SWelapsedTime = 0;
+let SWisRunning = false;
+
+function SWStart(){
+    if(!SWisRunning){
+        SWStartTime = Date.now()- SWelapsedTime;
+        SWtimer = setInterval(SWupdateDisplay, 10);
+        SWisRunning = true;
+    }
+}
+function SWStop(){
+    if(SWisRunning){
+        clearInterval(SWtimer);
+        SWelapsedTime = Date.now() - SWStartTime;
+        SWisRunning = false; 
+    }
+}
+function SWReset(){
+    clearInterval(SWtimer);
+    SWStartTime = 0;
+    SWelapsedTime = 0;
+    SWisRunning = false;
+    SWdisplay.textContent= "00:00:00:00";
+}
+
+function SWupdateDisplay(){
+    const SWcurrentTime = Date.now();
+    SWelapsedTime = SWcurrentTime - SWStartTime;
+
+    let SWhours = Math.floor(SWelapsedTime / (1000*60*60)); //since ms-ben adná meg az időt
+    let SWminutes = Math.floor(SWelapsedTime / (1000*60) % 60);
+    let SWseconds = Math.floor(SWelapsedTime / 1000 % 60);
+    let SWmiliseconds = Math.floor(SWelapsedTime % 1000/10);
+
+    //now we pad it, after converting to string, so it's 08, not just 8
+    SWhours = String(SWhours).padStart(2,0);
+    SWminutes = String(SWminutes).padStart(2,0);
+    SWseconds = String(SWseconds).padStart(2,0);
+    SWmiliseconds = String(SWmiliseconds).padStart(2,0); //figyelj, hogy nem működött.toString.padStart-tal!!
+
+    SWdisplay.textContent=`${SWhours}:${SWminutes}:${SWseconds}:${SWmiliseconds}`;
+}
+
+/*ES6 modules: modules are files, containing reusable code, that can be imported into js files. 
+*/
+// import{PI, EgetCircumference, EgetArea, getVolume} from './MathUtil.js'; //anything you want to import goes into the {}
+// const Ecircumference = EgetCircumference(10);
+// console.log(`${Ecircumference} cm`);
+
+/* szinkron és aszinkron kód. 
+szinkron sorról sorra executes, megvárja, mg előző kész, utána indtja a kövit
+aszinkron nem feltétlen vár az előző végére, nem blokkol, hagyja futni a progit. 
+Async is handled with callbacks, promises, async/await 
+(általában i/o ops, network requests, fetching data)
+
+setTimeout(callback, 3000) is one of many async methods
+*/
+
+/* error és error handling: object, that represent a problem
+TypeError, ReferenceError, network errors, promise rejection, security errors. 
+
+try{} = encloses code that can potentially cause an error
+catch(error){console.error(error);} = catch and handle any thrown errors from try. good for debugging
+finally{} = mindig lefut, általában takartunk vele, bezárunk fájlokat, release resources..stb. 
+after catching error, továbbfut a program, nem szaktja meg az error a futást. 
+
+You can create your own error messages too. 
+if(divisor == 0){throw new Error("You can"t divide by 0);}
+else if(isNan(divident) || isNaN(divisor)){throw new Error("Values must be a number");}
+*/
+
+//CALCULATOR PROGRAM

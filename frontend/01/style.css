@@ -65,3 +65,81 @@ form{
     padding: 5px;
     font-weight: bold;
 }
+#clock-container{
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    height: 7em; 
+    background-image: url(leaves.jpg);
+    background-position: center;
+    background-size:cover;
+    background-attachment: fixed;
+}
+#clock{
+    font-size: 4em;
+    font-weight: bold; 
+    text-align: center; 
+    color:white;
+    backdrop-filter: blur(5px);
+    background-color: hsla(0, 0%, 100%, 0.1);
+    border-radius: 10px;
+    padding: 5px 15px;
+}
+#SWContainer{
+    display: flex;
+    flex-direction: column;
+    align-items:center;
+    vertical-align: middle;
+    background-color:blanchedalmond;
+    border:5px solid rgba(139, 0, 139, 0.575); 
+    border-radius: 30px;
+    padding:30px;
+    background-color:antiquewhite;
+    text-align: center;
+    width:500px;
+    margin:auto;
+}
+#SWmyH1{
+    font-size: 4em;
+    color:darkmagenta;
+    align-items: center;
+    vertical-align: middle;
+    text-align: center;
+}
+#SWDisplay{
+    font-size:5rem;
+    font-weight:bold;
+    color:rgba(139, 0, 139, 0.575);
+    text-shadow: 2px 2px 2px rgba(139, 0, 139, 0.733); 
+    margin-bottom: 25px;
+}
+#SWControls button{
+    font-size:1.5rem;
+    font-weight:bold;
+    padding: 10px 20px;
+    min-width:100px;
+    margin:5px;
+    border:none;
+    border-radius: 10px;
+    cursor:pointer;
+    color:white;
+    transition: background-color 0.5s ease;
+}
+#SWStartBtn{
+    background-color:rgb(67, 81, 67);
+}
+#SWStartBtn:hover{
+    background-color:rgb(109, 131, 109);
+}
+#SWStopBtn{
+    background-color:rgb(90, 58, 58);
+}
+#SWStopBtn:hover{
+    background-color:rgb(192, 125, 125);
+}
+#SWResetBtn{
+    background-color:rgb(132, 141, 154);
+}
+#SWResetBtn:hover{
+    background-color:rgb(168, 180, 196);
+}
