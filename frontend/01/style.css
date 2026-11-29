@@ -194,3 +194,28 @@ form{
     width:100%;
     height:125px;
 }
+#eventListenerBox{
+    font-size: 2em;
+    display:flex;
+    align-self:center;
+    text-align: center;
+    margin: auto;
+    background-color:lightgreen;
+}
+#eventListenerBtn{
+    font-size:2em;
+
+}
+#keyEventListenerBox{
+    width:200px;
+    height:200px;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    margin:0;
+    position:relative;
+    border: 1px solid blue;
+}
+#hideHtmlBtn{
+    font-size: 2em;
+}

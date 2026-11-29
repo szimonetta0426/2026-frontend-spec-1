@@ -802,3 +802,88 @@ document.getElementById("box1").removeChild(newH1); //vigyázz, ha előtte van v
 //append,prepend, insertBefore, 
 //const listItems = document.querySelectorAll("#fruits li"); //ha nincs a li-knek id-ja, csak az ol-nek. Utána index-szel hivatkozhatsz elemekre
 //document.getElementById("fruits").insertBefore(newListItem,listItems[2]);
+
+/* mouse events, event listener     click events, mouseover, mouseout. 
+.addEventListener("event", callback);     //event is an object, by the web browser. Contains info about something that happened
+*/ 
+const eventListenerBox = document.getElementById("eventListenerBox");
+const eventListenerBtn = document.getElementById("eventListenerBtn");
+
+eventListenerBtn.addEventListener("click",changeColor); //you can use anonim or arrow function too
+function changeColor(event){
+        eventListenerBox.style.backgroundColor = "tomato"; //ha a gombbal akarjuk változtatni, akkor az event.target
+        eventListenerBox.textContent="ouch :| ";            // helyett a változóját adjuk meg a doboznak
+}
+//mouseover is when you hover over something. An event can have more than 1 listener
+eventListenerBtn.addEventListener("mouseover", event => {
+        eventListenerBox.style.backgroundColor = "yellow";
+        eventListenerBox.textContent="careful";});
+//mouseout is when you leave an element 
+eventListenerBtn.addEventListener("mouseout", event => {
+        eventListenerBox.style.backgroundColor = "lightgreen";
+        eventListenerBox.textContent="click me ^^";});
+//ha eredetire szeretnéd visszaálltani, kell egy mouseout is. Also resets click 
+
+/*key events: keydown(when you press down a key), keyup(when you let go of a key)*/
+document.addEventListener("keydown",event=>{console.log(`Key down = ${event.key}`);});
+document.addEventListener("keyup",event=>{console.log(`Key up = ${event.key}`);});
+const keyEventListenerBox = document.getElementById("keyEventListenerBox");
+const moveAmount = 10;
+let x = 0; //horizontal movement
+let y = 0; //vertical movement
+
+document.addEventListener("keydown",event=>{
+    if(event.key.startsWith("Arrow")){
+        event.preventDefault(); //mozog a négyzet, ne scrolloljon a böngésző automatikusan neked
+        switch(event.key){
+            case "ArrowUp" : y-= moveAmount; break;
+            case "ArrowDown": y+= moveAmount; break;
+            case "ArrowLeft": x -= moveAmount; break;
+            case "ArrowRight": x += moveAmount; break;
+                         }
+            keyEventListenerBox.style.top = `${y}px`
+            keyEventListenerBox.style.left = `${x}px`
+            }
+    else{
+        keyEventListenerBox.textContent=" :| "
+        keyEventListenerBox.style.backgroundColor = "tomato";
+    }
+});
+document.addEventListener("keyup",event=>{
+        keyEventListenerBox.textContent=" press a button "
+        keyEventListenerBox.style.backgroundColor = "white";
+});
+
+/* show/hide html elements
+*/
+const hideHtmlBtn = document.getElementById("hideHtmlBtn");
+const hideHtmlImage = document.getElementById("hideHtmlImage");
+hideHtmlBtn.addEventListener("click", event => {
+                            if(hideHtmlImage.style.display==="none"){
+                                hideHtmlImage.style.display = "block";
+                                hideHtmlBtn.textContent = "Hide";
+                            }
+                            else{
+                            hideHtmlImage.style.display = "none";
+                            hideHtmlBtn.textContent="show";
+                            }
+})
+//ha nem szeretnéd, hogy felugorjon a képernyő, a display helyett visibility-t álltunk
+// "hidden" vs "visible"
+
+/*nodelist: static collection of html elements. Similar to array, but no filter(),map() or reduce(). Van forEach()
+won'T update automatically to reflect changes to dom
+Can be created by  querySelectorAll(id/class/elementType)
+add html/css properties forEach segtségével. Event listener ugyangy hozzáadható
+ pl buttons.forEach(button=>{button.addEventListener("click"), event=>{event.target.style.backgroundColor = "tomato";}})
+Same for mouseover és mouseout
+creating and appending html element: create it first dpcument.createElement("button")-nal
+megadod a textContent-et. newBtn.classList = "myBtns"; Utána a többi button Parentjéhez appendChild(newBtn)
+Ezzel viszont bár dom-hoz hozzá lett adva, nodeList-hez nem. Mivel ugye static collection. We have to use 
+querySelectorAll() again. 
+Remove an element: buttons.forEach(button => {
+                            button.addEventListener("click", event => {
+                                    event.target.remove();})})
+Aztán újra querySelectorAll(), hisz nem updatel...
+                                    buttons = document. querySelectorAll(".myButtons");
+ */
