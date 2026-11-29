@@ -887,3 +887,60 @@ Remove an element: buttons.forEach(button => {
 Aztán újra querySelectorAll(), hisz nem updatel...
                                     buttons = document. querySelectorAll(".myButtons");
  */
+
+/*classList used to interact with element's list of classes(CSS). Allows you to make reusable classes for many elements
+across your webpage. add() , remove() , toggle() , replace(oldClass, newClass) , contains("keresett") 
+adding class to html button throguh js, dinamically:
+const myButton = document.getElementById("myButton");
+myButton.classList.add("className");
+myButton.addEventListener("mouseover", event=>{
+                            event.target.classList.add("hover");});  //ha nem a :hover-t szeretnéd használni
+                            //megcsinálhatod event-tel is, .hover css classal. Utána mouseout-tal classList.remove("hover"); leszedi
+//or just use classList.toggle() at both
+//contains bool-t ad vissza. 
+CSS classes can be reused this way through many pages. 
+*/
+
+//ROCK-PAPER-SCISSORS
+const Rchoices = ["rock", "paper","scissors"];
+const RplayerDisplay = document.getElementById("RplayerDisplay");
+const RcomputerDisplay = document.getElementById("RcomputerDisplay");
+const RresultDisplay = document.getElementById("RresultDisplay");
+const RplayerScoreDisplay = document.getElementById("RplayerScoreDisplay");
+const RcomputerScoreDisplay = document.getElementById("RcomputerScoreDisplay");
+let playerScore = 0;
+let computerScore = 0;
+
+function RplayGame(playersChoice){
+    const RcomputerChoice = Rchoices[Math.floor(Math.random()*3)];
+    let result = "";
+
+    if(playersChoice === RcomputerChoice){
+        result = "It's a tie!";
+    }
+    else{
+        switch(playersChoice){
+            case "rock": result = (RcomputerChoice === "scissors") ? "you win!" : "you lost"; break;
+            case "scissors": result = (RcomputerChoice === "paper") ? "you win!" : "you lost"; break;
+            case "paper": result = (RcomputerChoice === "rock") ? "you win!" : "you lost"; break;
+        }
+    }
+    RplayerDisplay.textContent = `Player: ${playersChoice}`;
+    RcomputerDisplay.textContent = `Computer: ${RcomputerChoice}`;
+    RresultDisplay.textContent = result;
+
+    RresultDisplay.classList.remove("greenText","redText");
+
+    switch(result){
+        case "you win!": 
+         RresultDisplay.classList.add("greenText"); 
+         playerScore++; 
+         RplayerScoreDisplay.textContent=playerScore;break;
+        case "you lost":
+             RresultDisplay.classList.add("redText");
+             computerScore++;
+             RcomputerScoreDisplay.textContent=computerScore;
+             break;
+    }
+}
+
