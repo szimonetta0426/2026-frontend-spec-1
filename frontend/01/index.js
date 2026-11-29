@@ -944,3 +944,94 @@ function RplayGame(playersChoice){
     }
 }
 
+//&#10094 és &#10095 nyilacska unicode karakterek
+//document.addEventListener("DOMContentLoaded", initializeSlider); -> azután töltse be a képeket, hogy a dom betöltött
+//you can create your own animations for fading images in and out. 
+
+//callback hell: nesting callbacks in callbacks until code becomes unreadable
+// old pattern to handle async functions. Nowadays we use promises and async/await to avoid it
+
+/* Promise: object that manages async operations. Wrap promise object around async code. 
+"I promise to return a value"
+PENDING until complete -> resolved or rejected
+new Promise((resolve(),reject()) => {async code})   //resolve is a function, () is the argument we pass in
+resolve és reject ()-ben, hogy mit adjon vissza. Ezt rjuk majd ki cl-el
+*/
+function walkCat(){
+    return new Promise((resolve,reject)=>
+        {setTimeout(()=>{
+            const catWalked = true;
+            if(catWalked){
+                resolve("You walk the cat")}
+            else{
+                reject("You didn't walk the cat.")}
+        },1500);})
+}
+function cleanKitchen(){
+        return new Promise((resolve,reject)=>
+        {setTimeout(()=>{
+            const kitchenClean = true;
+            if(kitchenClean){resolve("You clean the kitchen")}
+            else{reject("You didn't clean the kitchen")}
+        },2500);})
+
+}
+function takeTrash(){
+        return new Promise((resolve,reject)=>
+        {setTimeout(()=>{
+            const trashOut = true;
+            if(trashOut){resolve("You took out the trash")}
+            else{reject("You didn't take out the trash")}
+        },500);})
+}
+
+walkCat().then(value => console.log(value)); //you walk the cat, and nothing else. value is what promise returns. 
+walkCat().then(value => {console.log(value); return cleanKitchen()})
+         .then(value => {console.log(value); return takeTrash()})
+         .then(value => {console.log(value); console.log("You finished all the chores")})
+         .catch(error => console.error(error)); //ha valamelyik reject-el, kirja a passolt üzenetet reject-ből. 
+//első reject-ig megy, ha chainelve vannak a promise-ok. 
+
+/* Async/await: 
+async makes a function return a promise, await makes an async function wait for a promise
+async doesn't have resolve or reject. Everything after await is place in an event queue. 
+a hosszú method chain helyett: 
+
+async function doChores(){
+    try{
+     const walkCatResult = await walkCat(); console.log(walkCatResult); //await makes an async function wait for a promise to continue
+     const cleanKitchenResult = await cleanKitchen(); console.log(cleanKitchenResult);
+     const takeTrashResult = await takeTrash(); console.log(takeTrashResult);
+     console.log("You finished all the chores");
+    }  //mivel nincs reject arg sem, ezért kell ez. Ha rejectelne, kapjuk el, kezeljük le, különben hibát dob. 
+    catch(error){
+        console.error(error);
+    }
+                         }
+
+doChores();
+*/
+
+/* JSON files: JavaScript Object Notation . Data-interchange format. One long string. 
+mostly used for exchanging data between server and web application
+usually as {"key":value, "key":value},{},{} objects  OR [value1,value2,value3] array
+JSON.stringify(name) -> Js object to JSON string
+const parsedData = JSON.parse(jsonFile) -> JSON string to Js object
+
+fetch a json file: 
+fetch("person.json").then(response => response.json()).then(value => value.forEach(value => console.log(value)))
+.catch(error => console.log(error));
+fetch is a function. 
+As an argument, we can pass in relative/absolute filepath or url
+fetch returns a promise. response.json also returns a promise. cl to check value. Akár egyesével, akár value.name
+Végére .catch, ha valamiért nem tudjuk fetchelni. */
+
+/* API: application programming interface. Standard for talking to a server/website
+Kliens infót kér (vendég étteremben), konyha elkészti az eredményt(a szerver), a felszolgáló az API, aki
+elviszi a kérést a konyhába, megvárja a processinget, és visszahozza neked az eredményt. Nem kell tudnod, hogyan fő a kaja, csak
+azt, hogyan kell rendelni a menüről.  
+
+
+fetch: 
+
+*/
