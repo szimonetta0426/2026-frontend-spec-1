@@ -331,7 +331,7 @@ foreach method provides the element, the index of element, and the array itself 
 function upperCase(element, index, array){array[index]=element.toUpperCase();}
 */
 
-/* .map() =accepts a function, applies it to each element, and egy új tömböt ad vissza
+/* .map(föggvéyn) =accepts a function, applies it to each element, and egy új tömböt ad vissza
 const numbers = [1,2,3,4,5]; 
 const squares = numbers.map(square); //kell ugye az új tömb alap, ahova mehetnek a módostott számok
 function square(element){return Math.pow(element, 2)} //mit, hanyadikra emeljen
@@ -341,7 +341,7 @@ const studentsUp = students.map(toUpper);
 function toUpper(element){return element.toUpperCase();}
 */
 
-/* .filter() : accepts function, applies to each, creates new array by filtering out elements. 
+/* .filter(függvény) : accepts function, applies to each, creates new array by filtering out elements. 
 let numbers = [1,2,3,4,5,6,7]
 let evenNums = numbers.filter(isEven); //azok az elemek, ahol true lett a bool. Csak azokat adja vissza, amire igaz. 
 function isEven(element){return element % 2 === 0;} //we return a bool. HA nincs maradék, true. 
@@ -352,7 +352,7 @@ const shortWords = words.filter(shortWords);
 function shortWords(element){return element.length<6;}
 */
 
-/* .reduce() : reduce elements of an array to a single value
+/* .reduce(függvény,alapértékHaVan) : reduce elements of an array to a single value
 const prices = [101,324,521,20,55];
 const total = prices.reduce(sum); //végigmegy az array elemein, mindegyikre meghvja a sum-ot. 
 function sum(accumulator, element){return accumulator + element;} //accumulator = ahova gyűlik (previous element, next element)
@@ -1073,6 +1073,8 @@ async function fetchData(){
 //document.querySelector(".weatherForm") első elemet adja vissza az osztályból 
 //submit buttons refresh page when clicked, so we need the event.preventDefault();
 
+
+//9-ES FELADAT
 //JsDoc: Kommentelési mód, tudja más is, mit csinál egy-egy függvényed. 
 /**
  * @param {number} a - az első szám ->a változók megadása
@@ -1082,3 +1084,52 @@ async function fetchData(){
 function add(a,b){return a+b;}
 //van még @async
 // @returns {Prommise<string[]>} -> függvény egy Promise-t ad vissza, aminek eredménye egy string t9mb. 
+
+/**
+ * A függvény lekéri és feldolgozzi az API-ból érkező szavakat. 
+ * @param nem kell, mivel nem paraméterként kapja az urlt, hanem közvetlenül a fetch-ben
+ * @returns Promise<string[]> 
+ */
+async function processData(){
+    try{
+        const response = await fetch("https://api.siposm.hu/word?utm_source=chatgpt.com");
+        if(!response.ok){
+            throw new Error("Response isn't ok"); //azlrt nem kell else, mert a throw megszaktaná, és átugrana legközelebbi catch blokkba, ha response nem ok
+        }
+        const words = await response.json();
+        console.log(words);
+        const módostottWords = words.map((word)=>{
+            if(word.startsWith('a')){word = word.toUpperCase();}
+            else if(!(word.startsWith('a'))&& word.length>6){word = `_${word}_`}
+            return word;})
+        console.log(módostottWords);
+        return módostottWords;
+            
+    }
+    catch(error){
+        console.log(error);
+    }
+}
+/**
+ * @returns Promise<string[]> módostottWords;
+ */
+
+//ugyanez then=()-nel:
+/*
+function processData(){
+return fetch(url).then((response) => {if(!response.ok){throw new Error("Response isn't ok")}
+                            const data = response.json();
+                            return data})                            //továbbadja promise eredményét a .then-nek
+          .then((data)=>
+             {const módostottWords = data.map((word)=>{
+                                        if(word.startsWith('a')){word = word.toUpperCase();}
+                                        else if(!(word.startsWith('a'))&& word.length>6){word = `_${word}_`;}
+                                        return word;});
+             console.log(módostottWords); return módostottWords; //továbbadja a feldolgozott tömböt a promise lánc kövi elemének
+                                }
+                 ).catch((error)=>console.log("error"));
+}
+/azlrt kell a return a fetch elé, hogy a függvény hvója számára elérhető legyen a teljes promise lánc. /
+Azért jó ez, mert gy később máshol tudunk processData().then(......) -el dolgozni, pl words elemszámot nézni
+async/await automatikusan promise-t ad vissza. Visszaad. 
+*/
