@@ -1032,6 +1032,53 @@ elviszi a kérést a konyhába, megvárja a processinget, és visszahozza neked 
 azt, hogyan kell rendelni a menüről.  
 
 
-fetch: 
-
+fetch: fetch(urlOfResource, {method:"GET/POST/PUT/DELETE"})
+function to make HTTP requests to fetch resources 
+used for interacting with APIs, to retrieve and send data asynchronously over the web
+Promise based
 */
+// fetch("https://pokeapi.co/api/v2/pokemon/pikachu")
+//     .then(response => {
+//         if(!response.ok){  //if our response is not okay 
+//             throw new Error("COuld not fetch resource");
+//         }
+//         return response.json();
+//     })
+//     .then(data => console.log(data)) //data amit response.json visszaad. Properties accessible btw
+//     .catch(error => console.error(error));
+
+async function fetchData(){
+    try{
+        const pokemonName = document.getElementById("pokemonName").value.toLowerCase();
+        const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokemonName}`);
+
+        if(!response.ok){
+            throw new Error("COuldn't fetch");
+        }
+        const data = await response.json();
+        const pokemonSprite = data.sprites.front_default;
+        const imgElement = document.getElementById("pokemonSprite");
+
+        imgElement.src = pokemonSprite;
+        imgElement.style.display = "block";
+    }
+    catch(error){
+        console.error(error);
+    }
+}
+//that is so cool
+
+//WEATHER APP
+ //kellene hozzá api key eh
+//document.querySelector(".weatherForm") első elemet adja vissza az osztályból 
+//submit buttons refresh page when clicked, so we need the event.preventDefault();
+
+//JsDoc: Kommentelési mód, tudja más is, mit csinál egy-egy függvényed. 
+/**
+ * @param {number} a - az első szám ->a változók megadása
+ * @param {number} b - a második szám
+ * @returns {number} A két szám 9sszege ->az eredmény megadása
+ */
+function add(a,b){return a+b;}
+//van még @async
+// @returns {Prommise<string[]>} -> függvény egy Promise-t ad vissza, aminek eredménye egy string t9mb. 
